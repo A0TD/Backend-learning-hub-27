@@ -1,4 +1,4 @@
-import express, { Application } from "express";
+import express, { Application, Request, Response } from "express";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./docs/swagger";
 import { logger } from "./middleware/logger";
@@ -13,5 +13,18 @@ const app: Application = express();
 // TODO: mount authRouter on "/auth"
 // TODO: mount treasureRouter on "/treasures"
 // TODO: mount swagger UI on "/api-docs"
+app.use(express.json());
+
+app.use(logger);
+
+app.get("/health", (req: Request, res: Response) => {
+  res.status(200).send({ status: "ok" });
+});
+
+app.use("/auth", authRouter);
+
+app.use("/treasures", treasureRouter);
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 export default app;

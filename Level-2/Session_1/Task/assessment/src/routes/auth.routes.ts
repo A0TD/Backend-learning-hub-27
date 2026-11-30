@@ -16,7 +16,30 @@ const router = Router();
  *   post:
  *     tags: [Auth]
  *     summary: Register a new user
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Invalid request or email already exists
+ *       500:
+ *         description: Server error
  */
 router.post("/register", register);
 
@@ -26,7 +49,29 @@ router.post("/register", register);
  *   post:
  *     tags: [Auth]
  *     summary: Login and receive a JWT
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       400:
+ *         description: Missing email or password
+ *       401:
+ *         description: Invalid credentials
+ *       500:
+ *         description: Server error
  */
 router.post("/login", login);
 
@@ -36,7 +81,19 @@ router.post("/login", login);
  *   schemas:
  *     User:
  *       type: object
- *       // TODO: define properties (name, email, password, role)
+ *       properties:
+ *         name:
+ *           type: string
+ *           example: yousef
+ *         email:
+ *           type: string
+ *           example: yousef@gmail.com
+ *         password:
+ *           type: string
+ *           example: supersecretpassword
+ *         role:
+ *           type: string
+ *           example: admin
  */
 
 export default router;
