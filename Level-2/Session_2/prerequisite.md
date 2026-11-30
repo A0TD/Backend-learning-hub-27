@@ -6,9 +6,10 @@ Before attending the session, please follow these steps to prepare your environm
 
 If you prefer a step-by-step visual guide, you can follow the video tutorial below while setting up your environment:
 
-**[Watch the Setup Tutorial](https://drive.google.com/file/d/1lFBkJuaLwHNYu7NnR2uCaVAQRN1GWqvg/view?usp=sharing)**
+**[Watch the Setup Tutorial](https://drive.google.com/file/d/1noVs3SVwApl7oFkEHpH-0EJXn1UFR-35/view?usp=drive_link)**
 
 The written instructions below are also available to help you follow each step.
+
 ## 1. Verify Your Installation Of Node.js
 
 Open VS Code → **Terminal → New Terminal**.
@@ -55,7 +56,44 @@ If the command returns a version number, NestJS CLI is successfully installed.
 nest new nestjs-session
 ```
 
-4. When prompted to choose a package manager, select **npm**.
+4. Follow the prompts that appear during project creation. Choose the options shown below:
+
+**Prompt 1: Choose a Package Manager**
+
+When prompted to choose a package manager, select **npm**.
+
+→ Select `npm` and press Enter.
+
+**Prompt 2: Set Up NestJS Observe**
+
+NestJS may ask whether you want to set up NestJS Observe for distributed tracing, logs, metrics, and alarms.
+
+→ Select `n` (No) and press Enter.
+
+**Prompt 3: Coding Agents Setup**
+
+NestJS may ask which coding agents should receive its official agent skills.
+
+→ Select `none` and press Enter.
+
+This is optional and not required for creating or running the NestJS application.
+
+**Prompt 4: Choose a Module System**
+
+When prompted to choose a module system, select:
+
+→ **ESM (ES Modules)** and press Enter.
+
+The project will use ESM and Vitest for testing.
+
+**Prompt 5: Link the Project to NestJS Observe**
+
+NestJS may ask whether you want to link your project to NestJS Observe through your browser.
+
+→ Select `n` (No) and press Enter.
+
+This step is optional and requires connecting your project to the NestJS Observe platform.
+
 5. Wait for the installation to finish.
 
 ## 5. Open Your Project
